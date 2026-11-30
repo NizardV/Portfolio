@@ -356,6 +356,10 @@ const MEMORY_TEXTS: Record<string, { verb: string; title: string; text: string }
 };
 export type Memory = { id: string; kind: "trace" | "objet" | "evenement" | "change"; x: number; y: number; z: number; ry: number };
 export const SLICE0_MEMORIES: Memory[] = [];
+/** the slice's furniture, left there (Blender nodes of props/lobby_deco.glb). Some of it has gone through the walls and
+ * the ceiling on purpose, as in a noclip: only the visible part collides. rx = π turns a piece upside down. */
+export type Deco = { node: "bureau" | "fauteuil" | "classeur" | "panneau"; x: number; y: number; z: number; ry: number; rx?: number };
+export const LOBBY_DECO: Deco[] = [];
 
 /**
  * The whole Lobby is drawn by its Blender model (tools/blender/skin.py → public/hub/models/skins/lobby.glb), built from
@@ -462,6 +466,26 @@ if (SLICE0_READY) {
     { id: "lumieres", kind: "evenement", x: 22.5, y: 0.01, z: 37.3, ry: 0 },
     // the blank frame of the arrival room, on its west wall: it shows the house once the Polaroid is found
     { id: "cadre", kind: "change", x: LOBBY_ARRIVAL.x - 3.97, y: 1.6, z: 68, ry: Math.PI / 2 },
+  );
+  // the arrival room (x -4..4, z 64..76): an office left behind, half swallowed by the building
+  const ax = LOBBY_ARRIVAL.x;
+  LOBBY_DECO.push(
+    // a desk gone 55 % into the east wall, its monitor half inside: only the front stands in the room
+    { node: "bureau", x: ax + 3.9, y: 0, z: 70, ry: -Math.PI / 2 },
+    // a chair that nobody pulled out, turned to the wall
+    { node: "fauteuil", x: ax + 1.7, y: 0, z: 68.6, ry: 2.5 },
+    // the same model stuck in the ceiling by its wheels, upside down above the room
+    { node: "fauteuil", x: ax - 1.9, y: 2.8, z: 66.4, ry: 0.7, rx: Math.PI },
+    // a cabinet askew, one corner gone into the west wall
+    { node: "classeur", x: ax - 3.98, y: 0, z: 72.4, ry: Math.PI / 2 + 0.5 },
+    // « wet floor » on a dry carpet, a few steps from where you arrive
+    { node: "panneau", x: ax + 0.5, y: 0, z: 70.6, ry: 0.35 },
+  );
+  solids.push(
+    { kind: "box", x: ax + 3.775, z: 70, w: 0.45, d: 1.4, ghost: true, tag: "deco" },
+    { kind: "circle", x: ax + 1.7, z: 68.6, r: 0.3, ghost: true, tag: "deco" },
+    { kind: "box", x: ax - 3.98, z: 72.4, w: 0.47, d: 0.62, a: Math.PI / 2 + 0.5, ghost: true, tag: "deco" },
+    { kind: "circle", x: ax + 0.5, z: 70.6, r: 0.2, ghost: true, tag: "deco" },
   );
 }
 

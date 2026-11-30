@@ -328,4 +328,6 @@ def main():
         print("SHEET", lib.contact_sheet(sheet, [nodes[n] for n in names], title, **opts))
 
 
-main()
+
+if __name__ == "__main__":
+    main()
