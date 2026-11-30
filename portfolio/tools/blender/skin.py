@@ -673,7 +673,7 @@ def lights(plan):
 
 # ---------------------------------------------------------------- the model
 # colour of the ceiling lights, per skin (the scene's palette.light)
-LIGHT_TINT = {"lobby": "#ffe7a8", "pools": "#e2fffa", "offices": "#e6f0ff"}
+LIGHT_TINT = {"lobby": "#ffe7a8", "pools": "#e2fffa", "offices": "#e6f0ff", "canals": "#f2d38a"}
 # warmth of the walls the light bounces off (bake.py): the Lobby's wallpaper is yellow, tiles are not
 ALBEDO_TINT = {"lobby": (1.0, 0.95, 0.8)}
 
