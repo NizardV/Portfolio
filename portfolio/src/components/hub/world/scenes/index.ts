@@ -28,7 +28,7 @@ export const PREPARE: Record<ZoneId, (urgent?: boolean) => Promise<unknown>> = {
   bassins: (urgent) => Promise.all([import("./pools/Pools"), import("../places/pools").then((m) => m.poolsBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("pools"))]),
   canaux: (urgent) => Promise.all([import("./canals/Canals"), import("../places/canals").then((m) => m.canalsBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("canals"))]),
   rouge: (urgent) => Promise.all([import("./city/RedCity"), import("../places/redcity").then((m) => m.cityBuilt(urgent))]),
-  commerce: (urgent) => Promise.all([import("./mall/Mall"), import("../places/mall").then((m) => m.mallBuilt(urgent))]),
+  commerce: (urgent) => Promise.all([import("./mall/Mall"), import("../places/mall").then((m) => m.mallBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("mall"))]),
   hotel: (urgent) => Promise.all([import("./hotel/Hotel"), import("../places/hotel").then((m) => m.hotelBuilt(urgent))]),
   jeux: (urgent) => Promise.all([import("./dreamcore/Playroom"), import("../places/playground").then((m) => m.playBuilt(urgent)), import("../Model").then((m) => m.preloadModels(["carousel", "houseYellow"]))]),
   collines: (urgent) => Promise.all([import("./dreamcore/HillsScene"), import("../places/dreamcore").then((m) => m.hillsBuilt(urgent))]),
