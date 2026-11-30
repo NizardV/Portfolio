@@ -27,13 +27,21 @@ const shapes: Shape[] = [
   { kind: "circle", x: ATRIUM.x, z: ATRIUM.z, r: ATRIUM.r, ceil: 13, ...marble, lights: 4 },
   ...ARMS.map((m) => room(m.x, m.z, m.len, 8, { a: -m.a, ceil: 6.5, ...marble, lights: 3.4, dead: 0.25 })),
   // the record shop at the end of gallery 1
-  room(RECORDS.x, RECORDS.z, 10, 9, { a: -RECORDS.a, ceil: 3, mat: "wood", wall: "panel", lights: 2.6 }),
+  room(RECORDS.x, RECORDS.z, 10, 8, { a: -RECORDS.a, ceil: 3, mat: "wood", wall: "panel", lights: 2.6 }),
   // gallery 3 → a service corridor → the hangar
-  room(end(3, 9).x, end(3, 9).z, 20, 2.6, { a: -ARMS[3].a, ceil: 2.6, mat: "concrete", wall: "concrete", lights: 3, dead: 0.4 }),
+  room(end(3, 9).x, end(3, 9).z, 20, 2.6, { a: -ARMS[3].a, ceil: 6.5, mat: "concrete", wall: "concrete", lights: 3, dead: 0.4 }),
   room(HANGAR.x, HANGAR.z, HANGAR.w, HANGAR.d, { a: -ARMS[3].a, ceil: 9, mat: "concrete", wall: "plaster", lights: 4.2, dead: 0.35 }),
 ];
 const solids: Solid[] = [{ kind: "box", x: HOUSE.x, z: HOUSE.z, w: HOUSE.w, d: HOUSE.d, a: -ARMS[3].a, h: HOUSE.h, mat: "plaster", tag: "house" }];
+// what the scene draws, collision only: the two escalators frozen mid-way, the record crates
+for (const dx of [-3, 3]) solids.push({ kind: "box", x: ATRIUM.x + dx, z: ATRIUM.z + 2, w: 1.4, d: 7, h: 4.6, ghost: true });
+for (let k = -3; k <= 3; k++) for (const s of [-1, 1]) {
+  const a = -RECORDS.a;
+  // the scene's `at`: along the shop (k * 1.2) and across it (s * 2.4)
+  solids.push({ kind: "box", x: RECORDS.x + Math.cos(a) * k * 1.2 + Math.sin(a) * s * 2.4, z: RECORDS.z - Math.sin(a) * k * 1.2 + Math.cos(a) * s * 2.4, w: 0.9, d: 0.7, h: 0.8, a, ghost: true });
+}
 
-export const MALL_SPACE = new Space(shapes, solids);
+// drawn by its Blender model (tools/blender/skin.py → public/hub/models/skins/mall.glb): straight walls, clean joints
+export const MALL_SPACE = new Space(shapes.map((s) => ({ ...s, skin: "mall" })), solids);
 export const mallBuilt = lazyBuilt(MALL_SPACE);
 export const MALL_SPAWN = { x: 0, z: -4, yaw: 0 };

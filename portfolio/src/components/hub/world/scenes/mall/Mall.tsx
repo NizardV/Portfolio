@@ -2,6 +2,7 @@
 import { memo, use, useMemo } from "react";
 import type { Palette } from "../../archi/Architecture";
 import type { Piece } from "../../archi/build";
+import { useSkin } from "../../archi/Skin";
 import { Place } from "../../archi/Place";
 import { ARMS, ATRIUM, HOUSE, mallBuilt, RECORDS } from "../../places/mall";
 import { usePlateTexture } from "../lobby/textures";
@@ -9,7 +10,7 @@ import { usePreview } from "../../PortalWindow";
 import { at, Pieces, seeded } from "../props";
 
 const PALETTE: Palette = {
-  surfaces: { marble: "#ddd7ca", plaster: "#d4d0c6", "ceil:plaster": "#e2ded4", wood: "#8a6a48", panel: "#3b3530", concrete: "#9b978c" },
+  surfaces: { marble: "#c9c3b6", "floor:marble": "#8f8a7f", plaster: "#d4d0c6", "ceil:plaster": "#e2ded4", wood: "#8a6a48", panel: "#3b3530", concrete: "#9b978c" },
   trim: "#3a3631",
   rail: "#c9ccd0",
   panel: "#fff6e6",
@@ -126,8 +127,12 @@ function RecordsAndHouse() {
 
 function Mall() {
   const built = use(mallBuilt(!usePreview())); // urgent when standing in it, not through a doorway
+  // drawn by its Blender model; the kit lights the tiles the model carries
+  const skin = useSkin("mall", PALETTE);
+  const lit = useMemo(() => ({ ...built, panels: [...built.panels, ...skin.panels] }), [built, skin.panels]);
   return (
-    <Place built={built} palette={PALETTE} air={AIR} density={0.026} hemi={0.35} flicker={0.04}>
+    <Place built={lit} palette={PALETTE} air={AIR} density={0.026} hemi={0.35} flicker={0.04}>
+      <primitive object={skin.model} />
       <Shopfronts />
       <Atrium />
       <RecordsAndHouse />

@@ -258,7 +258,7 @@ export function solidOutline(g: Geom): Pt[] {
     case "box":
       return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => turn((sx * g.w) / 2, (sz * g.d) / 2, g.a ?? 0, g.x, g.z));
     case "circle": {
-      const n = Math.max(12, Math.min(40, Math.round(g.r * 24)));
+      const n = Math.max(12, Math.min(g.r > 10 ? 96 : 40, Math.round(g.r * 24))); // a big circle (an atrium): a polygon of 4 cm chords left slivers without floor
       return Array.from({ length: n }, (_, k) => [g.x + g.r * Math.cos((k * 2 * Math.PI) / n), g.z + g.r * Math.sin((k * 2 * Math.PI) / n)] as Pt);
     }
     case "ngon":
