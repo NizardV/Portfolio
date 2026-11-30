@@ -33,12 +33,13 @@ const shapes: Shape[] = [
   ].flatMap(([x, z, lit]) => {
     const vertical = Math.abs(x as number) > RING.half;
     const door = vertical
-      ? room((x as number) > 0 ? RING.half + 0.5 : -RING.half - 0.5, z as number, 1.6, 1.1, { ceil: 2.2, ...hotel, lights: 0 })
-      : room(x as number, c - RING.half - 0.5, 1.1, 1.6, { ceil: 2.2, ...hotel, lights: 0 });
+      ? room((x as number) > 0 ? RING.half + 0.5 : -RING.half - 0.5, z as number, 1.6, 1.1, { ceil: 2.7, ...hotel, lights: 0 })
+      : room(x as number, c - RING.half - 0.5, 1.1, 1.6, { ceil: 2.7, ...hotel, lights: 0 });
     return [door, room(x as number, z as number, 5, 5, { ceil: 2.7, mat: "carpet", wall: "wallpaper", lights: lit ? 2.4 : 0, tag: lit ? "open-room" : "room" })];
   }),
 ];
 
-export const HOTEL_SPACE = new Space(shapes);
+// drawn by its Blender model (tools/blender/skin.py → public/hub/models/skins/hotel.glb): straight walls, clean joints
+export const HOTEL_SPACE = new Space(shapes.map((s) => ({ ...s, skin: "hotel" })), []);
 export const hotelBuilt = lazyBuilt(HOTEL_SPACE);
 export const HOTEL_SPAWN = { x: 0, z: -3, yaw: 0 };
