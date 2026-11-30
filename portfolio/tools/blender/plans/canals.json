@@ -1,0 +1,386 @@
+{
+ "place": "CANALS",
+ "skin": "canals",
+ "grid": 0.6,
+ "rooms": [
+  {
+   "index": 0,
+   "skinned": true,
+   "outline": [
+    [
+     -1.1,
+     -0.3
+    ],
+    [
+     1.1,
+     -0.3
+    ],
+    [
+     1.1,
+     1.3
+    ],
+    [
+     -1.1,
+     1.3
+    ]
+   ],
+   "floor": 0,
+   "ramp": null,
+   "ceil": 2.4,
+   "open": false,
+   "angle": 0,
+   "centre": [
+    0,
+    0.5
+   ],
+   "mat": "carpet",
+   "wall": "wallpaper",
+   "ceilMat": "ceiling",
+   "lights": 0,
+   "dead": 0.12,
+   "tag": null
+  },
+  {
+   "index": 1,
+   "skinned": true,
+   "outline": [
+    [
+     -3.2,
+     -83
+    ],
+    [
+     3.2,
+     -83
+    ],
+    [
+     3.2,
+     1.3
+    ],
+    [
+     -3.2,
+     1.3
+    ]
+   ],
+   "floor": 0,
+   "ramp": null,
+   "ceil": 3.4,
+   "open": false,
+   "angle": 0,
+   "centre": [
+    0,
+    -40.85
+   ],
+   "mat": "concrete",
+   "wall": "concrete",
+   "ceilMat": "concrete",
+   "lights": 4.2,
+   "dead": 0.2,
+   "tag": null
+  },
+  {
+   "index": 2,
+   "skinned": true,
+   "outline": [
+    [
+     -0.1,
+     -79
+    ],
+    [
+     2.3,
+     -79
+    ],
+    [
+     2.3,
+     -1
+    ],
+    [
+     -0.1,
+     -1
+    ]
+   ],
+   "floor": -1.3,
+   "ramp": null,
+   "ceil": 3.4,
+   "open": false,
+   "angle": 0,
+   "centre": [
+    1.1,
+    -40
+   ],
+   "mat": "concrete",
+   "wall": "concrete",
+   "ceilMat": "concrete",
+   "lights": 0,
+   "dead": 0.12,
+   "tag": null
+  },
+  {
+   "index": 3,
+   "skinned": true,
+   "outline": [
+    [
+     -15,
+     -62
+    ],
+    [
+     -3,
+     -62
+    ],
+    [
+     -3,
+     -54
+    ],
+    [
+     -15,
+     -54
+    ]
+   ],
+   "floor": 0,
+   "ramp": null,
+   "ceil": 3,
+   "open": false,
+   "angle": 0,
+   "centre": [
+    -9,
+    -58
+   ],
+   "mat": "concrete",
+   "wall": "concrete",
+   "ceilMat": "concrete",
+   "lights": 3.4,
+   "dead": 0.5,
+   "tag": null
+  },
+  {
+   "index": 4,
+   "skinned": true,
+   "outline": [
+    [
+     -21.5,
+     -58.475
+    ],
+    [
+     -14.5,
+     -58.475
+    ],
+    [
+     -14.5,
+     -57.525
+    ],
+    [
+     -21.5,
+     -57.525
+    ]
+   ],
+   "floor": 0,
+   "ramp": null,
+   "ceil": 2.4,
+   "open": false,
+   "angle": 0,
+   "centre": [
+    -18,
+    -58
+   ],
+   "mat": "concrete",
+   "wall": "concrete",
+   "ceilMat": "concrete",
+   "lights": 0,
+   "dead": 0.12,
+   "tag": null
+  },
+  {
+   "index": 5,
+   "skinned": true,
+   "outline": [
+    [
+     -20.7,
+     -58.5
+    ],
+    [
+     -20.7,
+     -57.5
+    ],
+    [
+     -22.3,
+     -57.5
+    ],
+    [
+     -22.3,
+     -58.5
+    ]
+   ],
+   "floor": 0,
+   "ramp": null,
+   "ceil": 2.2,
+   "open": false,
+   "angle": 4.71238898038469,
+   "centre": [
+    -21.5,
+    -58
+   ],
+   "mat": "carpet",
+   "wall": "wallpaper",
+   "ceilMat": "ceiling",
+   "lights": 0,
+   "dead": 0.12,
+   "tag": null
+  },
+  {
+   "index": 6,
+   "skinned": true,
+   "outline": [
+    [
+     -24.346,
+     -25.7388
+    ],
+    [
+     -3.284,
+     -37.245
+    ],
+    [
+     -1.654,
+     -34.2612
+    ],
+    [
+     -22.716,
+     -22.755
+    ]
+   ],
+   "floor": 0,
+   "ramp": null,
+   "ceil": 2.8,
+   "open": false,
+   "angle": 0.5,
+   "centre": [
+    -13,
+    -30
+   ],
+   "mat": "concrete",
+   "wall": "concrete",
+   "ceilMat": "concrete",
+   "lights": 5,
+   "dead": 0.6,
+   "tag": null
+  },
+  {
+   "index": 7,
+   "skinned": true,
+   "outline": [
+    [
+     -1.5,
+     -90
+    ],
+    [
+     1.5,
+     -90
+    ],
+    [
+     1.5,
+     -82
+    ],
+    [
+     -1.5,
+     -82
+    ]
+   ],
+   "floor": 0,
+   "ramp": {
+    "ax": 0,
+    "az": -82,
+    "bx": 0,
+    "bz": -90,
+    "ha": 0,
+    "hb": 3.4
+   },
+   "ceil": 6.8,
+   "open": false,
+   "angle": 0,
+   "centre": [
+    0,
+    -86
+   ],
+   "mat": "concrete",
+   "wall": "concrete",
+   "ceilMat": "concrete",
+   "lights": 2.6,
+   "dead": 0.12,
+   "tag": null
+  },
+  {
+   "index": 8,
+   "skinned": true,
+   "outline": [
+    [
+     -1.5,
+     -96.5
+    ],
+    [
+     1.5,
+     -96.5
+    ],
+    [
+     1.5,
+     -89.5
+    ],
+    [
+     -1.5,
+     -89.5
+    ]
+   ],
+   "floor": 3.4,
+   "ramp": null,
+   "ceil": 6,
+   "open": false,
+   "angle": 0,
+   "centre": [
+    0,
+    -93
+   ],
+   "mat": "concrete",
+   "wall": "concrete",
+   "ceilMat": "concrete",
+   "lights": 2.6,
+   "dead": 0.12,
+   "tag": null
+  },
+  {
+   "index": 9,
+   "skinned": true,
+   "outline": [
+    [
+     0.7,
+     -95.7
+    ],
+    [
+     -0.7,
+     -95.7
+    ],
+    [
+     -0.7,
+     -97.3
+    ],
+    [
+     0.7,
+     -97.3
+    ]
+   ],
+   "floor": 3.4,
+   "ramp": null,
+   "ceil": 5.699999999999999,
+   "open": false,
+   "angle": 3.141592653589793,
+   "centre": [
+    0,
+    -96.5
+   ],
+   "mat": "carpet",
+   "wall": "wallpaper",
+   "ceilMat": "ceiling",
+   "lights": 0,
+   "dead": 0.12,
+   "tag": null
+  }
+ ],
+ "solids": [],
+ "murets": []
+}

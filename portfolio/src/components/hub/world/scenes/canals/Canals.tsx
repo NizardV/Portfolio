@@ -2,6 +2,7 @@
 import { memo, use, useMemo } from "react";
 import type { Palette } from "../../archi/Architecture";
 import type { Piece } from "../../archi/build";
+import { useSkin } from "../../archi/Skin";
 import { Place, Water } from "../../archi/Place";
 import { canalsBuilt, CHANNEL } from "../../places/canals";
 import { usePreview } from "../../PortalWindow";
@@ -31,8 +32,12 @@ function Pipes() {
 
 function Canals() {
   const built = use(canalsBuilt(!usePreview())); // urgent when standing in it, not through a doorway
+  // drawn by its Blender model; the kit lights the tiles the model carries
+  const skin = useSkin("canals", PALETTE);
+  const lit = useMemo(() => ({ ...built, panels: [...built.panels, ...skin.panels] }), [built, skin.panels]);
   return (
-    <Place built={built} palette={PALETTE} air={AIR} density={0.034} hemi={0.55} flicker={0.06}>
+    <Place built={lit} palette={PALETTE} air={AIR} density={0.034} hemi={0.55} flicker={0.06}>
+      <primitive object={skin.model} />
       <Water y={CHANNEL.water} x={CHANNEL.x} z={CHANNEL.z} w={CHANNEL.w + 0.4} d={CHANNEL.d} color="#2e5b45" glint="#c9f2b0" opacity={0.85} />
       <Pipes />
       {/* the crack: a sliver of red light where there should be wall */}

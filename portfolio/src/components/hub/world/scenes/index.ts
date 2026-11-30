@@ -26,7 +26,7 @@ export const PREPARE: Record<ZoneId, (urgent?: boolean) => Promise<unknown>> = {
   lobby: (urgent) => Promise.all([import("./lobby/Lobby"), import("../lobby").then((m) => m.lobbyBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("lobby"))]),
   bureaux: (urgent) => Promise.all([import("./offices/Offices"), import("../places/offices").then((m) => m.officesBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("offices"))]),
   bassins: (urgent) => Promise.all([import("./pools/Pools"), import("../places/pools").then((m) => m.poolsBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("pools"))]),
-  canaux: (urgent) => Promise.all([import("./canals/Canals"), import("../places/canals").then((m) => m.canalsBuilt(urgent))]),
+  canaux: (urgent) => Promise.all([import("./canals/Canals"), import("../places/canals").then((m) => m.canalsBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("canals"))]),
   rouge: (urgent) => Promise.all([import("./city/RedCity"), import("../places/redcity").then((m) => m.cityBuilt(urgent))]),
   commerce: (urgent) => Promise.all([import("./mall/Mall"), import("../places/mall").then((m) => m.mallBuilt(urgent))]),
   hotel: (urgent) => Promise.all([import("./hotel/Hotel"), import("../places/hotel").then((m) => m.hotelBuilt(urgent))]),
