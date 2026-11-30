@@ -3,6 +3,7 @@ import { memo, use, useMemo } from "react";
 import type { Palette } from "../../archi/Architecture";
 import type { Piece } from "../../archi/build";
 import { Place } from "../../archi/Place";
+import { useSkin } from "../../archi/Skin";
 import { officesBuilt, SERVERS, SURVEILLANCE } from "../../places/offices";
 import { usePreview } from "../../PortalWindow";
 import { Pieces, seeded, useCanvas } from "../props";
@@ -95,8 +96,12 @@ function ServerRoom() {
 
 function Offices() {
   const built = use(officesBuilt(!usePreview())); // urgent when standing in it, not through a doorway
+  // drawn by its Blender model; the kit lights the tiles the model carries
+  const skin = useSkin("offices", PALETTE);
+  const lit = useMemo(() => ({ ...built, panels: [...built.panels, ...skin.panels] }), [built, skin.panels]);
   return (
-    <Place built={built} palette={PALETTE} air={AIR} density={0.034} hemi={0.32} flicker={0.04}>
+    <Place built={lit} palette={PALETTE} air={AIR} density={0.034} hemi={0.32} flicker={0.04}>
+      <primitive object={skin.model} />
       <Surveillance />
       <ServerRoom />
     </Place>
