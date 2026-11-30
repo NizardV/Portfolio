@@ -3,12 +3,13 @@ import { memo, use, useMemo } from "react";
 import type { Palette } from "../../archi/Architecture";
 import type { Piece } from "../../archi/build";
 import { Place, Water } from "../../archi/Place";
+import { useSkin } from "../../archi/Skin";
 import { COURTYARD, HALL_A, poolsBuilt, WATER } from "../../places/pools";
 import { usePreview } from "../../PortalWindow";
 import { Pieces } from "../props";
 
 const PALETTE: Palette = {
-  surfaces: { tile: "#eef6f4", "floor:tile": "#dfeeea", "ceil:tile": "#e6f1ef", concrete: "#a9b1ad" },
+  surfaces: { tile: "#c6d8d4", "floor:tile": "#b8cdc8", "ceil:tile": "#c2d3cf", concrete: "#9aa29e" },
   trim: "#9fb4b0",
   rail: "#8a9a98",
   panel: "#effffc",
@@ -68,8 +69,12 @@ function Courtyard() {
 
 function Pools() {
   const built = use(poolsBuilt(!usePreview())); // urgent when standing in it, not through a doorway
+  // drawn by its Blender model; the kit lights the tiles the model carries
+  const skin = useSkin("pools", PALETTE);
+  const lit = useMemo(() => ({ ...built, panels: [...built.panels, ...skin.panels] }), [built, skin.panels]);
   return (
-    <Place built={built} palette={PALETTE} air={AIR} density={0.03} hemi={0.4} flicker={0.03}>
+    <Place built={lit} palette={PALETTE} air={AIR} density={0.03} hemi={0.4} flicker={0.03}>
+      <primitive object={skin.model} />
       <Water y={WATER} color="#2fb3b0" />
       <Windows />
       <Courtyard />

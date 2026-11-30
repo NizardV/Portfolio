@@ -25,7 +25,7 @@ export const PREPARE: Record<ZoneId, (urgent?: boolean) => Promise<unknown>> = {
   meadow: () => Promise.all([import("./meadow/Meadow"), import("../Model").then((m) => m.preloadModels(["houseOpen", "houseYellow", "houseCottage", "treeSwing", "powerPole", "streetLamp", "bathtub"]))]),
   lobby: (urgent) => Promise.all([import("./lobby/Lobby"), import("../lobby").then((m) => m.lobbyBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("lobby"))]),
   bureaux: (urgent) => Promise.all([import("./offices/Offices"), import("../places/offices").then((m) => m.officesBuilt(urgent))]),
-  bassins: (urgent) => Promise.all([import("./pools/Pools"), import("../places/pools").then((m) => m.poolsBuilt(urgent))]),
+  bassins: (urgent) => Promise.all([import("./pools/Pools"), import("../places/pools").then((m) => m.poolsBuilt(urgent)), import("../archi/Skin").then((m) => m.preloadSkin("pools"))]),
   canaux: (urgent) => Promise.all([import("./canals/Canals"), import("../places/canals").then((m) => m.canalsBuilt(urgent))]),
   rouge: (urgent) => Promise.all([import("./city/RedCity"), import("../places/redcity").then((m) => m.cityBuilt(urgent))]),
   commerce: (urgent) => Promise.all([import("./mall/Mall"), import("../places/mall").then((m) => m.mallBuilt(urgent))]),

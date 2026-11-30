@@ -68,6 +68,7 @@ def lightmap_uv(objs):
 def surfaces(objs, image, palette):
     """Bake materials: a plain diffuse of the surface's albedo, writing into the lightmap."""
     tint = lib.rgb(palette.get("light", "#ffe7a8"))
+    warm = palette.get("albedo", (1.0, 0.95, 0.8))
     for m in {s.material for o in objs for s in o.material_slots if s.material}:
         m.use_nodes = True
         nodes = m.node_tree.nodes
@@ -75,7 +76,7 @@ def surfaces(objs, image, palette):
         kind = m.name.split(":")[0]
         a = ALBEDO.get(kind, 0.6)
         if bsdf:
-            bsdf.inputs["Base Color"].default_value = (a, a * 0.95, a * 0.8, 1)
+            bsdf.inputs["Base Color"].default_value = (a * warm[0], a * warm[1], a * warm[2], 1)
             bsdf.inputs["Roughness"].default_value = 1.0
             if "Emission Strength" in bsdf.inputs:
                 bsdf.inputs["Emission Strength"].default_value = 0.0
