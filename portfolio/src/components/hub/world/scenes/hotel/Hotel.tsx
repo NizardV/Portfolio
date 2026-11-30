@@ -2,6 +2,7 @@
 import { memo, use, useMemo } from "react";
 import type { Palette } from "../../archi/Architecture";
 import type { Piece } from "../../archi/build";
+import { useSkin } from "../../archi/Skin";
 import { Place } from "../../archi/Place";
 import { hotelBuilt, WELL } from "../../places/hotel";
 import { usePreview } from "../../PortalWindow";
@@ -62,8 +63,12 @@ function FloorsBelow() {
 
 function Hotel() {
   const built = use(hotelBuilt(!usePreview())); // urgent when standing in it, not through a doorway
+  // drawn by its Blender model; the kit lights the tiles the model carries
+  const skin = useSkin("hotel", PALETTE);
+  const lit = useMemo(() => ({ ...built, panels: [...built.panels, ...skin.panels] }), [built, skin.panels]);
   return (
-    <Place built={built} palette={PALETTE} air={AIR} density={0.022} hemi={0.32} flicker={0.03}>
+    <Place built={lit} palette={PALETTE} air={AIR} density={0.022} hemi={0.32} flicker={0.03}>
+      <primitive object={skin.model} />
       <FloorsBelow />
     </Place>
   );
