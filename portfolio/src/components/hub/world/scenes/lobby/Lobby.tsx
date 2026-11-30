@@ -2,14 +2,14 @@
 import { memo, use, useEffect, useMemo, useRef } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
-import { BackSide, Color, Mesh, MeshBasicMaterial, SRGBColorSpace, TextureLoader, type Group, type MeshStandardMaterial, type PointLight } from "three";
+import { BackSide, Mesh, MeshBasicMaterial, SRGBColorSpace, TextureLoader, type Group, type MeshStandardMaterial, type PointLight } from "three";
 import Architecture, { type Palette } from "../../archi/Architecture";
 import Atmosphere from "../../Atmosphere";
 import { piecesGeometry, type Piece } from "../../archi/build";
 import { surface } from "../../archi/materials";
 import { geomDist } from "../../archi/sdf";
 import type { Panel } from "../../archi/build";
-import { ARRIVAL_WALL, EXITS, HALL, LOBBY_ARRIVAL, LOBBY_DECO, LOBBY_SPACE, lobbyBuilt, memoryId, RED_CITY_LAST, SLICE0, SLICE0_MEMORIES, SLICE0_READY, WELL, type Deco, type Exit, type Memory } from "../../lobby";
+import { ARRIVAL_WALL, EXITS, HALL, LOBBY_ARRIVAL, LOBBY_SPACE, lobbyBuilt, memoryId, RED_CITY_LAST, SLICE0, SLICE0_MEMORIES, SLICE0_READY, WELL, type Exit, type Memory } from "../../lobby";
 import { useWorldState } from "../../state";
 import { useSkin } from "../../archi/Skin";
 import { usePreview } from "../../PortalWindow";
@@ -329,36 +329,22 @@ function ExitThreshold({ exit }: { exit: Exit }) {
 export const PROPS_URL = "/hub/models/props/lobby.glb";
 // fetched with the Lobby's code (PREPARE imports this module), ready before anyone walks in
 useGLTF.preload(PROPS_URL, false, false);
-/** the furniture (tools/blender/props/lobby_deco.py) */
-export const DECO_URL = "/hub/models/props/lobby_deco.glb";
-useGLTF.preload(DECO_URL, false, false);
 /** the arrival room's frame, by memories found: blank; the house, window dark (the Polaroid); window lit (the Red City) */
 const FRAME_IMAGES = ["cadre_vide", "cadre_fenetre_sombre", "cadre_fenetre_allumee"].map((n) => `/hub/textures/props/${n}.jpg`);
 
 /** a node of the props model, dressed for the Lobby: unlit (the place's light is baked, the live lights only reach
  * objects faintly), the same tone as the walls around */
-function useProp(name: string, url = PROPS_URL, tint?: Color) {
-  const { scene } = useGLTF(url, false, false);
+function useProp(name: string) {
+  const { scene } = useGLTF(PROPS_URL, false, false);
   return useMemo(() => {
     const node = scene.getObjectByName(name)?.clone(true);
     node?.traverse((o) => {
       if (!(o instanceof Mesh) || Array.isArray(o.material)) return;
       const m = o.material as MeshStandardMaterial;
-      o.material = new MeshBasicMaterial({ name: m.name, map: m.map, color: m.color.clone().multiplyScalar(0.88).multiply(tint ?? WHITE), transparent: m.transparent, opacity: m.opacity, depthWrite: !m.transparent });
+      o.material = new MeshBasicMaterial({ name: m.name, map: m.map, color: m.color.clone().multiplyScalar(0.88), transparent: m.transparent, opacity: m.opacity, depthWrite: !m.transparent });
     });
     return node ?? null;
-  }, [scene, name, url, tint]);
-}
-
-/** the objects take the room's yellow light: they read cold next to the wallpaper */
-const DECO_TINT = new Color(1, 0.84, 0.6).multiplyScalar(0.82);
-const WHITE = new Color(1, 1, 1);
-
-function DecoPiece({ d }: { d: Deco }) {
-  const node = useProp(d.node, DECO_URL, DECO_TINT);
-  if (!node) return null;
-  const place = { object: node, position: [d.x, d.y, d.z] as const, rotation: [0, d.ry, 0] as const, scale: [d.sx ?? 1, 1, 1] as const };
-  return <primitive {...place} />;
+  }, [scene, name]);
 }
 
 function Prop({ name, m, lift = 0 }: { name: string; m: Memory; lift?: number }) {
@@ -515,7 +501,6 @@ function Lobby() {
       <Architecture built={lit} palette={LOBBY_PALETTE} flicker={0.06} />
       <primitive object={skin.model} />
       {SLICE0_READY && <MemoryMarkers />}
-      {SLICE0_READY && LOBBY_DECO.map((d, i) => <DecoPiece key={i} d={d} />)}
       {SLICE0_READY && <LightsEvent panels={skin.panels} />}
       <Gallery />
       <Well />

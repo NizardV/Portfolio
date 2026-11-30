@@ -356,10 +356,6 @@ const MEMORY_TEXTS: Record<string, { verb: string; title: string; text: string }
 };
 export type Memory = { id: string; kind: "trace" | "objet" | "evenement" | "change"; x: number; y: number; z: number; ry: number };
 export const SLICE0_MEMORIES: Memory[] = [];
-/** the slice's rare objects (Blender nodes of props/lobby_deco.glb): things of a hall, in the wrong place, or gone through
- * the ceiling or a wall on purpose, as in a noclip; only the visible part collides. sx stretches a strap along its length. */
-export type Deco = { node: "poteau" | "sangle" | "porteparapluies" | "sortie" | "sieges" | "ticket" | "afficheur" | "horloge" | "cendrier" | "plante"; x: number; y: number; z: number; ry: number; sx?: number };
-export const LOBBY_DECO: Deco[] = [];
 
 /**
  * The whole Lobby is drawn by its Blender model (tools/blender/skin.py → public/hub/models/skins/lobby.glb), built from
@@ -467,59 +463,6 @@ if (SLICE0_READY) {
     // the blank frame of the arrival room, on its west wall: it shows the house once the Polaroid is found
     { id: "cadre", kind: "change", x: LOBBY_ARRIVAL.x - 3.97, y: 1.6, z: 68, ry: Math.PI / 2 },
   );
-  const ax = LOBBY_ARRIVAL.x;
-  // the arrival room: an empty queue snaking towards the blank frame, nobody at the end; its last post gone up through
-  // the ceiling (hanging 1.85 m off the floor, its top above the tiles); an umbrella stand by the meadow door
-  const Q = [[-0.6, 71.2], [-2.6, 71.2], [-2.6, 70.0], [-0.6, 70.0], [-0.6, 68.8], [-2.6, 68.8], [-2.6, 67.6]];
-  Q.forEach(([x, z], i) => {
-    const last = i === Q.length - 1;
-    LOBBY_DECO.push({ node: "poteau", x: ax + x, y: last ? 1.85 : 0, z, ry: i * 1.3 });
-    if (!last) solids.push({ kind: "circle", x: ax + x, z, r: 0.18, ghost: true, tag: "deco" });
-    if (i < Q.length - 2) {
-      const [x2, z2] = Q[i + 1];
-      LOBBY_DECO.push({ node: "sangle", x: ax + x, y: 0, z, ry: Math.atan2(-(z2 - z), x2 - x), sx: Math.hypot(x2 - x, z2 - z) });
-      solids.push({ kind: "capsule", ax: ax + x, az: z, bx: ax + x2, bz: z2, r: 0.03, h: 1, ghost: true, tag: "deco" });
-    }
-  });
-  LOBBY_DECO.push({ node: "porteparapluies", x: ax + 1.6, y: 0, z: 75.3, ry: 0.4 });
-  solids.push({ kind: "circle", x: ax + 1.6, z: 75.3, r: 0.17, ghost: true, tag: "deco" });
-  // the long corridor: an EXIT block half sunk in its wall, above no door (2.2 m up, a third of the way along)
-  const lc = allShapes[SLICE0[3]];
-  if (lc.kind === "box") {
-    const a = lc.a ?? 0;
-    const [ux, uz, vx, vz] = [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)];
-    const t = -4;
-    const off = lc.d / 2 + 0.06;
-    LOBBY_DECO.push({ node: "sortie", x: lc.x + ux * t + vx * off, y: 2.2, z: lc.z + uz * t + vz * off, ry: Math.atan2(-vx, -vz) });
-  }
-  // the stained room, the slice's one « full » room: a waiting row facing a bare wall a metre away (backs to the room),
-  // a ticket machine and its counter, still on 0, by the east wall
-  if (stained.kind === "box") {
-    const a = stained.a ?? 0;
-    const [ux, uz, vx, vz] = [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)];
-    const at = (t: number, w: number) => ({ x: stained.x + ux * t + vx * w, z: stained.z + uz * t + vz * w });
-    const row = at(3.45, -1.0);
-    LOBBY_DECO.push({ node: "sieges", x: row.x, y: 0, z: row.z, ry: Math.atan2(ux, uz) });
-    solids.push({ kind: "box", x: row.x, z: row.z, w: 2.4, d: 0.55, a: Math.atan2(ux, uz), ghost: true, tag: "deco" });
-    const wall = at(0.5, -stained.d / 2 - 0.0);
-    LOBBY_DECO.push({ node: "afficheur", x: wall.x, y: 2.1, z: wall.z, ry: Math.atan2(vx, vz) });
-    const tk = at(0.5, -4.2);
-    LOBBY_DECO.push({ node: "ticket", x: tk.x, y: 0, z: tk.z, ry: Math.atan2(vx, vz) + 0.2 });
-    solids.push({ kind: "circle", x: tk.x, z: tk.z, r: 0.2, ghost: true, tag: "deco" });
-  }
-  // the angled hall: a clock 2 m across on a 2.75 m ceiling, stopped at ten past three
-  const hall = allShapes[SLICE0[1]];
-  if (hall.kind === "box") {
-    const a = hall.a ?? 0;
-    const [ux, uz, vx, vz] = [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)];
-    LOBBY_DECO.push({ node: "horloge", x: hall.x + ux + vx * (hall.d / 2), y: 1.4, z: hall.z + uz + vz * (hall.d / 2), ry: Math.atan2(-vx, -vz) });
-  }
-  // the pentagon: a lone ashtray stand in the middle of nowhere; the heptagon: a 2 m plastic plant, its tub sunk 35 cm
-  // into the floor
-  LOBBY_DECO.push({ node: "cendrier", x: 24.9, y: 0, z: 34.2, ry: 0 });
-  solids.push({ kind: "circle", x: 24.9, z: 34.2, r: 0.17, ghost: true, tag: "deco" });
-  LOBBY_DECO.push({ node: "plante", x: 29.0, y: -0.35, z: 26.6, ry: 1.0 });
-  solids.push({ kind: "circle", x: 29.0, z: 26.6, r: 0.3, ghost: true, tag: "deco" });
 }
 
 // the random partitions of the old rooms that the balcony halls now cover: a 3 m partition standing alone in a 5.6 m
