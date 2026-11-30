@@ -673,7 +673,9 @@ def lights(plan):
 
 # ---------------------------------------------------------------- the model
 # colour of the ceiling lights, per skin (the scene's palette.light)
-LIGHT_TINT = {"lobby": "#ffe7a8"}
+LIGHT_TINT = {"lobby": "#ffe7a8", "pools": "#e2fffa"}
+# warmth of the walls the light bounces off (bake.py): the Lobby's wallpaper is yellow, tiles are not
+ALBEDO_TINT = {"lobby": (1.0, 0.95, 0.8)}
 
 
 def build(skin):
@@ -723,7 +725,7 @@ def build(skin):
     if os.environ.get("SKIN_BAKE", "1") != "0":
         import bake  # noqa: PLC0415 (Cycles setup only when baking)
 
-        bake.bake(skin, [space, trim_obj], json.loads(space["panels"]), {"light": LIGHT_TINT.get(skin, "#ffe7a8")})
+        bake.bake(skin, [space, trim_obj], json.loads(space["panels"]), {"light": LIGHT_TINT.get(skin, "#ffe7a8"), "albedo": ALBEDO_TINT.get(skin, (1.0, 1.0, 1.0))})
     path = lib.export(skin, "skins", extras=True)
     panels = json.loads(space["panels"])
     print(f"SKIN {skin}: {lib.tris()} triangles, {len(panels)} lights, {os.path.getsize(path) // 1024} KB -> {os.path.relpath(path, lib.ROOT)}")

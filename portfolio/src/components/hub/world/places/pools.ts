@@ -15,16 +15,16 @@ export const HALL_A = { x: 0, z: -25, w: 16, d: 22 };
 
 const tile = { mat: "tile", wall: "tile" } as const;
 const shapes: Shape[] = [
-  throat(POOLS_ENTRY, 2.2, 2.6),
+  throat(POOLS_ENTRY, 3, 2.8),
   room(0, -7.5, 3, 15, { ceil: 2.8, ...tile, lights: 2.4 }),
   // A: white and bright
   room(HALL_A.x, HALL_A.z, HALL_A.w, HALL_A.d, { ceil: 4.8, ...tile, lights: 3.4 }),
   room(0, -27, 11, 15, { floor: BASIN, ceil: 4.8, ...tile, lights: 3.4 }),
   // A → B
-  room(-11, -33, 10, 3, { ceil: 2.6, ...tile, lights: 2.5 }),
+  room(-11, -33, 10, 3, { ceil: 4.8, ...tile, lights: 2.5 }),
   // B: a vault, dark, on pillars
-  room(-21, -38, 12, 20, { a: 0.3, ceil: 6.5, ...tile, lights: 4.5, dead: 0.75 }),
-  room(-21, -38, 8, 16, { a: 0.3, floor: BASIN, ceil: 6.5, ...tile, lights: 0 }),
+  room(-21, -38, 12, 20, { a: 0.3, ceil: 6.5, ...tile, lights: 0 }), // its rim, between the pillars: dark
+  room(-21, -38, 8, 16, { a: 0.3, floor: BASIN, ceil: 6.5, ...tile, lights: 4.5, dead: 0.4 }),
   // B → C
   { kind: "capsule", ax: -25, az: -48, bx: -26, bz: -61, r: 1.5, ceil: 2.6, ...tile, lights: 2.5 },
   // C: night blue
@@ -49,6 +49,7 @@ for (let k = -3; k <= 3; k++) for (const s of [-1, 1]) {
   solids.push({ kind: "circle", x: -21 + lx * Math.cos(a) + lz * Math.sin(a), z: -38 - lx * Math.sin(a) + lz * Math.cos(a), r: 0.35, mat: "tile" });
 }
 
-export const POOLS_SPACE = new Space(shapes, solids);
+// drawn by its Blender model (tools/blender/skin.py → public/hub/models/skins/pools.glb): straight walls, clean joints
+export const POOLS_SPACE = new Space(shapes.map((s) => ({ ...s, skin: "pools" })), solids);
 export const poolsBuilt = lazyBuilt(POOLS_SPACE);
 export const POOLS_SPAWN = { x: 0, z: -3, yaw: 0 };
