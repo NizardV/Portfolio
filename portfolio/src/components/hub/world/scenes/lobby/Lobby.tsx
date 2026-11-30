@@ -350,14 +350,14 @@ function useProp(name: string, url = PROPS_URL, tint?: Color) {
   }, [scene, name, url, tint]);
 }
 
-/** the furniture takes the room's yellow light: it was cold grey next to the wallpaper */
+/** the objects take the room's yellow light: they read cold next to the wallpaper */
 const DECO_TINT = new Color(1, 0.84, 0.6).multiplyScalar(0.82);
 const WHITE = new Color(1, 1, 1);
 
 function DecoPiece({ d }: { d: Deco }) {
   const node = useProp(d.node, DECO_URL, DECO_TINT);
   if (!node) return null;
-  const place = { object: node, position: [d.x, d.y, d.z] as const, rotation: [d.rx ?? 0, d.ry, 0] as const };
+  const place = { object: node, position: [d.x, d.y, d.z] as const, rotation: [0, d.ry, 0] as const, scale: [d.sx ?? 1, 1, 1] as const };
   return <primitive {...place} />;
 }
 

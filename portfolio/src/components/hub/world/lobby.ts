@@ -356,9 +356,9 @@ const MEMORY_TEXTS: Record<string, { verb: string; title: string; text: string }
 };
 export type Memory = { id: string; kind: "trace" | "objet" | "evenement" | "change"; x: number; y: number; z: number; ry: number };
 export const SLICE0_MEMORIES: Memory[] = [];
-/** the slice's furniture, left there (Blender nodes of props/lobby_deco.glb). Some of it has gone through the walls and
- * the ceiling on purpose, as in a noclip: only the visible part collides. rx = π turns a piece upside down. */
-export type Deco = { node: "bureau" | "fauteuil" | "classeur" | "panneau"; x: number; y: number; z: number; ry: number; rx?: number };
+/** the slice's rare objects (Blender nodes of props/lobby_deco.glb): things of a hall, in the wrong place, or gone through
+ * the ceiling or a wall on purpose, as in a noclip; only the visible part collides. sx stretches a strap along its length. */
+export type Deco = { node: "poteau" | "sangle" | "porteparapluies" | "sortie"; x: number; y: number; z: number; ry: number; sx?: number };
 export const LOBBY_DECO: Deco[] = [];
 
 /**
@@ -467,26 +467,31 @@ if (SLICE0_READY) {
     // the blank frame of the arrival room, on its west wall: it shows the house once the Polaroid is found
     { id: "cadre", kind: "change", x: LOBBY_ARRIVAL.x - 3.97, y: 1.6, z: 68, ry: Math.PI / 2 },
   );
-  // the arrival room (x -4..4, z 64..76): an office left behind, half swallowed by the building
   const ax = LOBBY_ARRIVAL.x;
-  LOBBY_DECO.push(
-    // a desk gone 55 % into the east wall, its monitor half inside: only the front stands in the room
-    { node: "bureau", x: ax + 3.9, y: 0, z: 70, ry: -Math.PI / 2 },
-    // a chair that nobody pulled out, turned to the wall
-    { node: "fauteuil", x: ax + 1.7, y: 0, z: 68.6, ry: 2.5 },
-    // the same model stuck in the ceiling by its wheels, upside down above the room
-    { node: "fauteuil", x: ax - 1.9, y: 2.8, z: 66.4, ry: 0.7, rx: Math.PI },
-    // a cabinet askew, one corner gone into the west wall
-    { node: "classeur", x: ax - 3.98, y: 0, z: 72.4, ry: Math.PI / 2 + 0.5 },
-    // « wet floor » on a dry carpet, a few steps from where you arrive
-    { node: "panneau", x: ax + 0.5, y: 0, z: 70.6, ry: 0.35 },
-  );
-  solids.push(
-    { kind: "box", x: ax + 3.775, z: 70, w: 0.45, d: 1.4, ghost: true, tag: "deco" },
-    { kind: "circle", x: ax + 1.7, z: 68.6, r: 0.3, ghost: true, tag: "deco" },
-    { kind: "box", x: ax - 3.98, z: 72.4, w: 0.47, d: 0.62, a: Math.PI / 2 + 0.5, ghost: true, tag: "deco" },
-    { kind: "circle", x: ax + 0.5, z: 70.6, r: 0.2, ghost: true, tag: "deco" },
-  );
+  // the arrival room: an empty queue snaking towards the blank frame, nobody at the end; its last post gone up through
+  // the ceiling (hanging 1.85 m off the floor, its top above the tiles); an umbrella stand by the meadow door
+  const Q = [[-0.6, 71.2], [-2.6, 71.2], [-2.6, 70.0], [-0.6, 70.0], [-0.6, 68.8], [-2.6, 68.8], [-2.6, 67.6]];
+  Q.forEach(([x, z], i) => {
+    const last = i === Q.length - 1;
+    LOBBY_DECO.push({ node: "poteau", x: ax + x, y: last ? 1.85 : 0, z, ry: i * 1.3 });
+    if (!last) solids.push({ kind: "circle", x: ax + x, z, r: 0.18, ghost: true, tag: "deco" });
+    if (i < Q.length - 2) {
+      const [x2, z2] = Q[i + 1];
+      LOBBY_DECO.push({ node: "sangle", x: ax + x, y: 0, z, ry: Math.atan2(-(z2 - z), x2 - x), sx: Math.hypot(x2 - x, z2 - z) });
+      solids.push({ kind: "capsule", ax: ax + x, az: z, bx: ax + x2, bz: z2, r: 0.03, h: 1, ghost: true, tag: "deco" });
+    }
+  });
+  LOBBY_DECO.push({ node: "porteparapluies", x: ax + 1.6, y: 0, z: 75.3, ry: 0.4 });
+  solids.push({ kind: "circle", x: ax + 1.6, z: 75.3, r: 0.17, ghost: true, tag: "deco" });
+  // the long corridor: an EXIT block half sunk in its wall, above no door (2.2 m up, a third of the way along)
+  const lc = allShapes[SLICE0[3]];
+  if (lc.kind === "box") {
+    const a = lc.a ?? 0;
+    const [ux, uz, vx, vz] = [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)];
+    const t = -4;
+    const off = lc.d / 2 + 0.06;
+    LOBBY_DECO.push({ node: "sortie", x: lc.x + ux * t + vx * off, y: 2.2, z: lc.z + uz * t + vz * off, ry: Math.atan2(-vx, -vz) });
+  }
 }
 
 // the random partitions of the old rooms that the balcony halls now cover: a 3 m partition standing alone in a 5.6 m
