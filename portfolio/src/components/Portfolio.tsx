@@ -15,6 +15,7 @@ import { DICT } from "@/lib/dict";
 import { projects } from "@/data/projects";
 import { useKonami } from "@/lib/useKonami";
 import EggHint from "@/components/EggHint";
+import LegalLinks from "@/components/legal/LegalLinks";
 import CursorGlow from "@/components/fx/CursorGlow";
 import { SoundProvider, useSound } from "@/lib/sound";
 import { useIdleHeader } from "@/lib/useIdleHeader";
@@ -231,6 +232,9 @@ function PortfolioPage() {
                 <Linkedin className="w-4 h-4 mr-1" /> LinkedIn
               </a>
             </nav>
+          </div>
+          <div className="px-4 pb-6">
+            <LegalLinks lang={lang} />
           </div>
         </footer>
       </main>

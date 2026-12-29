@@ -4,6 +4,8 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { Loader2, User2, Mail, Type as TypeIcon, MessageSquareText } from "lucide-react";
 import { useToast } from "@/components/ui/toast-context";
 import { useSound } from "@/lib/sound";
+import Link from "next/link";
+import { legalHref } from "@/components/legal/LegalLinks";
 
 type Lang = "fr" | "en";
 
@@ -50,6 +52,8 @@ export default function Contact({
       success: "✅ Message envoyé avec succès !",
       fail: "❌ Erreur lors de l'envoi : ",
       retry: "Veuillez réessayer.",
+      privacy: "Vos données servent uniquement à vous répondre.",
+      privacyLink: "Politique de confidentialité",
     },
     en: {
       title: "📬 Contact Me",
@@ -67,6 +71,8 @@ export default function Contact({
       success: "✅ Message sent successfully!",
       fail: "❌ Error while sending: ",
       retry: "Please try again.",
+      privacy: "Your data is only used to reply to you.",
+      privacyLink: "Privacy policy",
     },
   }[lang];
 
@@ -216,6 +222,11 @@ export default function Contact({
               {loading ? t.sending : t.send}
             </span>
           </button>
+
+          <p className="text-center text-xs text-white/60">
+            {t.privacy}{" "}
+            <Link href={legalHref("confidentialite", lang)} className="underline underline-offset-4 hover:text-white">{t.privacyLink}</Link>
+          </p>
 
           <p className="sr-only" aria-live="polite">
             {loading ? t.sending : ""}

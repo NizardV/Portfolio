@@ -33,6 +33,7 @@ portfolio/
     ├── app/
     │   ├── page.tsx       # page d'accueil
     │   ├── layout.tsx     # métadonnées, providers
+    │   ├── legal/         # mentions légales, confidentialité, CGU
     │   └── api/contact/   # envoi du formulaire (Resend)
     ├── components/
     │   ├── Portfolio.tsx  # page principale : header, sections, footer
@@ -55,6 +56,7 @@ Tout le contenu est dans le code, typé, à un seul endroit :
 | Projets (`personal: true` pour un projet perso) et leurs technos | `src/data/projects.ts` |
 | Expériences (avec leurs technos en `stack`) | `src/data/experiences.ts` |
 | Formations | `src/data/educations.ts` |
+| Pages légales FR/EN (mettre à jour `LEGAL_UPDATED` dans `index.ts`) | `src/data/legal/` |
 
 ## Lancer en local
 
@@ -99,3 +101,7 @@ Projets : desktop Chrome, Pixel 7, iPhone SE (Chromium) et, en CI, iPhone 13 sou
 ## Déploiement
 
 Chaque push est déployé par Vercel, avec le **Root Directory** du projet réglé sur `portfolio`. Les PR ont une preview automatique, et `main` part en production.
+
+## Licence
+
+Code sous [licence MIT](LICENSE). Les textes, le logo, les images, les modèles 3D et les données personnelles ne sont **pas** couverts : voir [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
