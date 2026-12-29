@@ -3,6 +3,7 @@ import Link from "next/link";
 import LegalLinks, { legalHref } from "@/components/legal/LegalLinks";
 import RichText from "@/components/legal/RichText";
 import { LEGAL_DOCS, LEGAL_UPDATED, type LegalSlug } from "@/data/legal";
+import { parseLegal } from "@/lib/legal";
 import type { Lang } from "@/types";
 import type { LegalBlock } from "@/types/legal";
 
@@ -18,7 +19,7 @@ function Block({ block }: { block: LegalBlock }) {
 }
 
 export default function LegalPage({ slug, lang }: { slug: LegalSlug; lang: Lang }) {
-  const { title, sections } = LEGAL_DOCS[slug][lang];
+  const { title, body } = LEGAL_DOCS[slug][lang];
   const fr = lang === "fr";
   const updated = new Date(LEGAL_UPDATED).toLocaleDateString(fr ? "fr-FR" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
 
@@ -46,7 +47,7 @@ export default function LegalPage({ slug, lang }: { slug: LegalSlug; lang: Lang 
           <time dateTime={LEGAL_UPDATED}>{updated}</time>
         </p>
         <div className="mt-6 h-px w-full bg-gradient-to-r from-cyan-400/50 via-fuchsia-500/30 to-transparent" />
-        {sections.map((section) => (
+        {parseLegal(body).map((section) => (
           <section key={section.title} className="mt-10">
             <h2 className="text-xl font-semibold">{section.title}</h2>
             <div className="mt-3 space-y-3 leading-relaxed text-white/75">

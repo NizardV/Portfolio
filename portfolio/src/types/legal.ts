@@ -5,6 +5,7 @@ export type LegalBlock = string | string[];
 
 export type LegalSection = { title: string; blocks: LegalBlock[] };
 
-export type LegalContent = { title: string; description: string; sections: LegalSection[] };
+/** `body` is plain text: `## ` section titles, `- ` bullets, blank lines between blocks (see lib/legal.ts). */
+export type LegalContent = { title: string; description: string; body: string };
 
 export type LegalDoc = Record<Lang, LegalContent>;
