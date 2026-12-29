@@ -57,6 +57,8 @@ import {
   SiDjango,
   SiDiscord,
   SiGooglegemini,
+  SiHtml5,
+  SiJavascript,
 } from "react-icons/si";
 
 /* -------------------- Icon maps & helpers -------------------- */
@@ -116,6 +118,8 @@ const iconMap = {
   django: SiDjango,
   discord: SiDiscord,
   googlegemini: SiGooglegemini,
+  html5: SiHtml5,
+  javascript: SiJavascript,
 } as const;
 
 type IconKey = keyof typeof iconMap;
