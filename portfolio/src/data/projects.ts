@@ -49,6 +49,15 @@ export const projects: Project[] = [
     repo: "https://github.com/NizardV/Cyna",
   },
   {
+    title: "Zabbit",
+    timeframe: "2026",
+    location: "Dijon, France",
+    descriptionFR: "Application mobile de supervision d'infrastructure Zabbix, développée en équipe au DIIAGE : état du parc, incidents, disponibilité et alertes push. App Android Kotlin/Jetpack Compose multi-modules, API ASP.NET Core en clean architecture avec authentification Active Directory et JWT. CI/CD GitLab.",
+    descriptionEN: "Mobile app for monitoring Zabbix infrastructure, built as a team at DIIAGE: host status, incidents, availability and push alerts. Multi-module Kotlin/Jetpack Compose Android app, ASP.NET Core API in clean architecture with Active Directory and JWT authentication. GitLab CI/CD.",
+    stack: [tech.kotlin, tech.jetpackcompose, tech.csharp, tech.aspnetcore, tech.sqlserver, tech.gitlabci],
+    repo: "https://github.com/NizardV/Zabbit",
+  },
+  {
     title: "Vigil",
     timeframe: "2026 - Today",
     location: "Dijon, France",
