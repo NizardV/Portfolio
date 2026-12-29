@@ -68,6 +68,16 @@ export const projects: Project[] = [
     personal: true,
   },
   {
+    title: "MasterPiano",
+    timeframe: "2026 - Today",
+    location: "Dijon, France",
+    descriptionFR: "Application web pour apprendre la théorie musicale au piano : 32 leçons, 10 types d'exercices, clavier jouable, explorateur de gammes et d'accords, métronome. Portées générées en SVG, son synthétisé avec la Web Audio API, reconnaissance des notes au micro et connexion d'un piano numérique en MIDI. Un seul fichier HTML, sans framework.",
+    descriptionEN: "Web app for learning music theory at the piano (in French): 32 lessons, 10 types of exercises, playable keyboard, scale and chord explorer, metronome. SVG-generated staves, sound synthesized with the Web Audio API, note recognition through the microphone and MIDI connection for digital pianos. A single HTML file, no framework.",
+    stack: [tech.javascript, tech.html5, tech.webaudio, tech.webmidi],
+    repo: "https://github.com/NizardV/MasterPiano",
+    personal: true,
+  },
+  {
     title: "Portfolio (nizard.dev)",
     timeframe: "2025 - Today",
     location: "Dijon, France",

@@ -14,6 +14,8 @@ export const tech = {
   framermotion: { label: "Framer Motion", icon: "react" },
   gemini: { label: "Gemini", icon: "googlegemini" },
   gitlabci: { label: "GitLab CI/CD", icon: "gitlab" },
+  html5: { label: "HTML5", icon: "html5" },
+  javascript: { label: "JavaScript", icon: "javascript" },
   jetpackcompose: { label: "Jetpack Compose", icon: "jetpackcompose" },
   kotlin: { label: "Kotlin", icon: "kotlin" },
   langchain: { label: "LangChain", icon: "langchain" },
@@ -40,4 +42,6 @@ export const tech = {
   terminalgui: { label: "Terminal.Gui", icon: "windowsterminal" },
   typescript: { label: "TypeScript", icon: "typescript" },
   vuejs: { label: "Vue.js", icon: "vuedotjs" },
+  webaudio: { label: "Web Audio API" },
+  webmidi: { label: "Web MIDI API" },
 } satisfies Record<string, StackItem>;
