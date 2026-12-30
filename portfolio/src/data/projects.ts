@@ -1,4 +1,5 @@
 import type { Project } from "@/types";
+import { REMANENCE_URL } from "@/lib/remanence";
 import { tech } from "./tech";
 
 export const projects: Project[] = [
@@ -87,6 +88,22 @@ export const projects: Project[] = [
     stack: [tech.react, tech.typescript, tech.aspnetcore, tech.csharp, tech.postgresql, tech.docker],
     demo: "https://cultrack.nizard.dev/demo/",
     personal: true,
+  },
+  {
+    title: "Remanence: Half Remembered",
+    timeframe: "2026 - Today",
+    location: "Dijon, France",
+    descriptionFR: "Exploration liminale à la première personne, dans le navigateur, inspirée des Backrooms : une quarantaine de lieux reliés à pied, des pièces jaunes à la prairie. Plus un lieu est re-souvenu, moins il est fidèle. Rendu Three.js sans framework, lumière, visibilité et acoustique de chaque lieu précalculées par un moteur en Rust, lieux chargés au fil de la marche. Jouable sur ordinateur et mobile, avec du son. Déployé en Docker sur un VPS OVH via GitHub Actions. Première étape d'un futur jeu en Bevy et Rust.",
+    descriptionEN: "First-person liminal exploration in the browser, inspired by the Backrooms: some forty places connected on foot, from the yellow rooms to the meadow. The more a place is re-remembered, the less faithful it gets. Three.js rendering without a framework, with lighting, visibility and acoustics precomputed for each place by a Rust engine, and places loaded as you walk. Playable on desktop and mobile, with sound. Deployed with Docker on an OVH VPS via GitHub Actions. First step towards a future game in Bevy and Rust.",
+    stack: [tech.threejs, tech.javascript, tech.rust, tech.webaudio, tech.docker],
+    demo: REMANENCE_URL,
+    repo: "https://github.com/NizardV/remanence",
+    personal: true,
+    shots: [
+      { src: "/projects/remanence/yellow-rooms.webp", altFR: "Enfilade de pièces jaunes, une chaise dans chacune", altEN: "Row of yellow rooms, a chair in each one" },
+      { src: "/projects/remanence/pond.webp", altFR: "Ponton sur un étang, une porte blanche debout au bout", altEN: "Pier on a pond, a white door standing at its end" },
+      { src: "/projects/remanence/birthday.webp", altFR: "Table d'anniversaire vide sous des ballons", altEN: "Empty birthday table under balloons" },
+    ],
   },
   {
     title: "Portfolio (nizard.dev)",

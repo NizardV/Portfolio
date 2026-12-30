@@ -59,4 +59,6 @@ export type Project = {
   caseStudy?: string;
   evidence?: "private_repo" | "not_hosted" | "coming_soon";
   personal?: boolean;
+  /** Screenshots shown in the detail dialog, 16:9; the first one is shown larger. */
+  shots?: { src: string; altFR: string; altEN: string }[];
 };

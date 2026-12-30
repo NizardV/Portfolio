@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { gotoHome, useFakeClock } from "./helpers";
+import { expectRemanence, gotoHome, stubRemanence, useFakeClock } from "./helpers";
 
 test.describe("desktop", () => {
   test("nav buttons scroll to their section", async ({ page }) => {
@@ -20,12 +20,13 @@ test.describe("desktop", () => {
     await expect(header).not.toHaveClass(/-translate-y-full/);
   });
 
-  test("Konami code opens the hub", async ({ page }) => {
+  test("Konami code opens Remanence", async ({ page }) => {
+    await stubRemanence(page);
     await gotoHome(page);
     for (const key of ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"]) {
       await page.keyboard.press(key);
     }
-    await expect(page).toHaveURL(/\/hub$/);
+    await expectRemanence(page);
   });
 
   test("sound preference survives a reload", async ({ page }) => {

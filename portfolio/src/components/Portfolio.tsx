@@ -1,6 +1,5 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, useEffect } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { Menu, X, Github, Linkedin, Mail, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
@@ -13,6 +12,7 @@ import EducationSection from "@/components/sections/EducationSection";
 import ContactSection from "@/components/sections/ContactSection";
 import { DICT } from "@/lib/dict";
 import { projects } from "@/data/projects";
+import { REMANENCE_URL } from "@/lib/remanence";
 import { useKonami } from "@/lib/useKonami";
 import EggHint from "@/components/EggHint";
 import LegalLinks from "@/components/legal/LegalLinks";
@@ -23,6 +23,8 @@ import type { Lang } from "@/types";
 
 const SECTION_IDS = ["about", "projects", "experience", "education", "contact"] as const;
 type SectionId = (typeof SECTION_IDS)[number];
+
+const openRemanence = () => window.location.assign(REMANENCE_URL);
 
 function SoundToggle({ lang }: { lang: Lang }) {
   const { enabled, toggle } = useSound();
@@ -50,26 +52,25 @@ function PortfolioPage() {
   const { visible: showHeader, show: showHeaderNow, headerProps } = useIdleHeader(30_000, isMenuOpen);
   const t = DICT[lang];
 
-  // Easter egg: Konami code opens the 3D hub.
-  const router = useRouter();
-  useKonami(useCallback(() => router.push("/hub"), [router]));
+  // Easter egg: the Konami code opens Remanence.
+  useKonami(openRemanence);
 
   // Touch alternative: tap the header logo 5 times within 3s.
   // Counted on pointerdown: Safari can merge quick taps into a double-tap and drop the clicks.
   const logoTaps = React.useRef<number[]>([]);
-  const hubOpenedAt = React.useRef(0);
+  const eggOpenedAt = React.useRef(0);
   const onLogoPointerDown = () => {
     const now = Date.now();
     logoTaps.current = [...logoTaps.current.filter((t) => now - t < 3000), now];
     if (logoTaps.current.length >= 5) {
       logoTaps.current = [];
-      hubOpenedAt.current = now;
-      router.push("/hub");
+      eggOpenedAt.current = now;
+      openRemanence();
     }
   };
   const onLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     // the click that follows the 5th tap must not send the logo's own link to "/"
-    if (Date.now() - hubOpenedAt.current < 1000) e.preventDefault();
+    if (Date.now() - eggOpenedAt.current < 1000) e.preventDefault();
   };
 
   // Lets end-to-end tests know when the page is interactive.

@@ -1,5 +1,9 @@
 # Spec — Hub (Easter Egg, `/hub`)
 
+> **Remplacé le 2026-12-30 par Remanence** (`https://remanence.nizard.dev`, repo `NizardV/remanence`). `/hub` et ses sous-pages
+> y redirigent (`next.config.ts`, adresse dans `src/lib/remanence.ts`). La section « Accès » reste vraie ; le reste décrit
+> l'ancien monde, dont le code est encore dans le repo mais n'est plus accessible.
+
 ## Principe
 Un **rêve liminal à la première personne**, exploré par curiosité. Chaque projet perso y est une branche du monde.
 Page `noindex`, three.js (R3F + drei + postprocessing) chargé uniquement ici via `dynamic(..., { ssr: false })`.

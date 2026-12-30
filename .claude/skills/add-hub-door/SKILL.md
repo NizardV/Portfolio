@@ -5,6 +5,8 @@ description: Ajouter un lieu ou ouvrir une branche du hub secret (/hub, monde li
 
 # Ajouter un lieu / ouvrir une branche du hub
 
+> **Ne plus utiliser** : le hub est remplacé par Remanence (repo `NizardV/remanence`) depuis le 2026-12-30.
+
 1. Lire `.claude/specs/hub.md` (architecture, pièges) et la page Notion « Design — Hub liminal v2 » (parcours,
    direction artistique, étape suivante).
 2. **Nouveau lieu** (une PR par lieu) :
