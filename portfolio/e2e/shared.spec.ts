@@ -62,6 +62,7 @@ test.describe("page (all devices)", () => {
   });
 
   test("every project opens its own detail", async ({ page }) => {
+    test.slow(); // The time grows with the number of projects: about 6 s each with software rendering.
     await gotoHome(page);
     const cards = page.locator('#projects button[aria-haspopup="dialog"]');
     const count = await cards.count();
