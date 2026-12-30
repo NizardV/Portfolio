@@ -82,10 +82,10 @@ export const projects: Project[] = [
     title: "Cultrack",
     timeframe: "2026 - Today",
     location: "Dijon, France",
-    descriptionFR: "Application web installable (PWA) pour suivre au même endroit films, séries, animes, mangas, jeux, livres et albums : statuts, progression par épisode, notes sur l'échelle de son choix, import AniList et MyAnimeList. Interface React animée autour des jaquettes, API ASP.NET Core et PostgreSQL, données de cinq catalogues (AniList, TMDB, IGDB, Open Library, MusicBrainz). Connexion OpenID Connect par Vigil, déployé en Docker sur un VPS OVH via GitHub Actions. Usage personnel : le code est privé et les inscriptions sont fermées.",
-    descriptionEN: "Installable web app (PWA, in French) for tracking movies, series, anime, manga, games, books and albums in one place: statuses, episode progress, scores on the scale of your choice, AniList and MyAnimeList import. Animated React interface built around cover art, ASP.NET Core API and PostgreSQL, data from five catalogs (AniList, TMDB, IGDB, Open Library, MusicBrainz). OpenID Connect sign-in through Vigil, deployed with Docker on an OVH VPS via GitHub Actions. For personal use: the code is private and registration is closed.",
+    descriptionFR: "Application web installable (PWA) pour suivre au même endroit films, séries, animes, mangas, jeux, livres et albums : statuts, progression par épisode, notes sur l'échelle de son choix, import AniList et MyAnimeList. Interface React animée autour des jaquettes, API ASP.NET Core et PostgreSQL, données de cinq catalogues (AniList, TMDB, IGDB, Open Library, MusicBrainz). Connexion OpenID Connect par Vigil, déployé en Docker sur un VPS OVH via GitHub Actions. Usage personnel : le code est privé, la démo tourne avec des données d'exemple.",
+    descriptionEN: "Installable web app (PWA, in French) for tracking movies, series, anime, manga, games, books and albums in one place: statuses, episode progress, scores on the scale of your choice, AniList and MyAnimeList import. Animated React interface built around cover art, ASP.NET Core API and PostgreSQL, data from five catalogs (AniList, TMDB, IGDB, Open Library, MusicBrainz). OpenID Connect sign-in through Vigil, deployed with Docker on an OVH VPS via GitHub Actions. For personal use: the code is private, the demo runs on sample data.",
     stack: [tech.react, tech.typescript, tech.aspnetcore, tech.csharp, tech.postgresql, tech.docker],
-    demo: "https://cultrack.nizard.dev",
+    demo: "https://cultrack.nizard.dev/demo/",
     personal: true,
   },
   {
