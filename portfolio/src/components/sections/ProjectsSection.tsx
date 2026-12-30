@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, ExternalLink, Link as LinkIcon, MapPin, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import SkillBadge from "@/components/SkillBadge";
@@ -115,6 +116,15 @@ function ProjectModal({ p, lang, leaving, onClose, onEscape }: ModalProps) {
           <p className="mt-2 flex items-center gap-2 text-xs text-white/60"><MapPin className="h-3.5 w-3.5" /> {p.location}</p>
         )}
         <p className="mt-5 leading-relaxed text-white/80">{describe(p, lang)}</p>
+        {p.shots && (
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            {p.shots.map((s, i) => (
+              <Image key={s.src} src={s.src} alt={lang === "fr" ? s.altFR : s.altEN} width={960} height={540}
+                sizes={i === 0 ? "(min-width: 672px) 606px, 90vw" : "(min-width: 672px) 300px, 45vw"}
+                className={`h-auto w-full rounded-lg ${i === 0 ? "col-span-2" : ""}`} />
+            ))}
+          </div>
+        )}
         {p.stack && p.stack.length > 0 && (
           <>
             <h4 className="mt-6 text-xs font-semibold uppercase tracking-widest text-white/50">Stack</h4>

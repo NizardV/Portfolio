@@ -59,6 +59,8 @@ import {
   SiGooglegemini,
   SiHtml5,
   SiJavascript,
+  SiRust,
+  SiThreedotjs,
 } from "react-icons/si";
 
 /* -------------------- Icon maps & helpers -------------------- */
@@ -69,6 +71,8 @@ const iconMap = {
   server: FaServer,
   tools: FaTools,
   laravel: SiLaravel,
+  rust: SiRust,
+  threedotjs: SiThreedotjs,
   react: SiReact,
   docker: SiDocker,
   sqlserver: SiMicrosoftsqlserver,

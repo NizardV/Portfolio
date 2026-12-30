@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { gotoHome, menuButton, mobileMenu, openFirstProject, scrollY, useFakeClock } from "./helpers";
+import { expectRemanence, gotoHome, menuButton, mobileMenu, openFirstProject, scrollY, stubRemanence, useFakeClock } from "./helpers";
 
 test.describe("mobile", () => {
   test("menu opens and closes with the button", async ({ page }) => {
@@ -87,11 +87,12 @@ test.describe("mobile", () => {
     }
   });
 
-  test("tapping the logo 5 times opens the hub", async ({ page }) => {
+  test("tapping the logo 5 times opens Remanence", async ({ page }) => {
+    await stubRemanence(page);
     await gotoHome(page);
     // raw taps on the logo's position: locator.tap() re-checks the element each time and is too slow for a 3s window
     const box = (await page.getByRole("link", { name: "Accueil" }).boundingBox())!;
     for (let i = 0; i < 5; i++) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
-    await expect(page).toHaveURL(/\/hub$/);
+    await expectRemanence(page);
   });
 });

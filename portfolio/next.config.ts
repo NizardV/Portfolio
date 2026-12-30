@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
+import { REMANENCE_URL } from "./src/lib/remanence";
 
 const nextConfig: NextConfig = {
+  // The hub moved to its own site. Temporary (307), so that browsers don't remember it for good.
+  async redirects() {
+    return [{ source: "/hub/:path*", destination: REMANENCE_URL, permanent: false }];
+  },
+
   async headers() {
     return [
       {

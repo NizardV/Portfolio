@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { REMANENCE_URL } from "../src/lib/remanence";
 import { gotoHome, horizontalOverflow, menuButton, openFirstProject, scrollThrough, scrollY, trackErrors } from "./helpers";
 
 test.describe("page (all devices)", () => {
@@ -93,29 +94,24 @@ test.describe("page (all devices)", () => {
     }
   });
 
-  test("old hub address leads to the dream", async ({ page }) => {
-    await page.goto("/hub/v2");
-    await expect(page).toHaveURL(/\/hub$/);
+  test("old hub addresses redirect to Remanence", async ({ request }) => {
+    for (const path of ["/hub", "/hub/v2"]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(307);
+      expect(res.headers().location).toBe(`${REMANENCE_URL}/`);
+    }
   });
 
-  test("hub: first-person world and places menu", async ({ page }) => {
-    await page.goto("/hub");
-    await expect(page.locator("canvas")).toBeVisible({ timeout: 30_000 });
-    await page.getByRole("button", { name: /^MENU/ }).click();
-    const menu = page.getByRole("dialog", { name: "Menu" });
-    await expect(menu).toBeVisible();
-    await expect(menu.getByRole("button", { name: /La prairie/ })).toBeVisible();
-    await expect(menu.getByText("???")).toBeVisible(); // the room is not found yet
-    await expect(menu.getByRole("link", { name: /SE RÉVEILLER/ })).toHaveAttribute("href", "/");
-    for (const [tab, setting] of [["Graphismes", "Balancement de la marche"], ["Audio", "Volume"], ["Contrôles", "Sensibilité"]]) {
-      await menu.getByRole("tab", { name: tab }).click();
-      await expect(menu.getByLabel(setting)).toBeVisible();
+  test("Remanence shows its screenshots", async ({ page }) => {
+    await gotoHome(page);
+    const card = page.locator('#projects button[aria-haspopup="dialog"]', { hasText: "Remanence" });
+    await card.scrollIntoViewIfNeeded();
+    await card.click();
+    const shots = page.getByRole("dialog").locator("img");
+    await expect(shots).toHaveCount(3);
+    for (const shot of await shots.all()) {
+      await shot.scrollIntoViewIfNeeded();
+      await expect.poll(() => shot.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     }
-    await menu.getByRole("button", { name: "REPRENDRE" }).click();
-    await expect(menu).toBeHidden();
-    await page.keyboard.press("Tab"); // Tab also opens the menu
-    await expect(menu).toBeVisible();
-    await page.keyboard.press("Tab"); // …and closes it
-    await expect(menu).toBeHidden();
   });
 });

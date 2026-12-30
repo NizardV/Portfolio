@@ -40,8 +40,9 @@ Ce dossier remplace l'historique des conversations : lire ce fichier, puis le sp
 - **Audit de sécurité : fait le 2026-11-10** (PR #50 et #51). Reste 1 alerte Dependabot modérée (`minimatch` 9 via
   eslint-config-next, dev uniquement, corrigée seulement en 11) et 2 modérées à `pnpm audit` (+ `glob` via tailwind).
   Suivi continu par Vigil (salon Discord #sécurité-alertes).
-- **Hub** (2026-11-08) : monde liminal à la première personne en prod sur `/hub` (prairie → salle jaune). Prochaine étape : le hall d'hôtel, puis les branches (voir `specs/hub.md` et Notion). Le nouveau Vigil est en prod (repo `NizardV/vigil-app`, pas dans ce repo).
+- **Hub** (2026-12-30) : remplacé par Remanence, un site et un repo à part (`NizardV/remanence`). `/hub` y redirige. Reste à
+  supprimer l'ancien code (`components/hub/`, `app/hub/`, dépendances three.js). Vigil est en prod (repo `NizardV/vigil-app`).
 
 ## Liens
-- Prod : https://nizard.dev — Hub secret : https://nizard.dev/hub
+- Prod : https://nizard.dev — Secret : https://remanence.nizard.dev
 - Notion (Personal OS) : fiche « Hub nizard.dev » et « Refonte nizard.dev » (backlog à jour).

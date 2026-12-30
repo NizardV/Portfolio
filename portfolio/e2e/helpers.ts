@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { REMANENCE_URL } from "../src/lib/remanence";
 
 /** Collects uncaught page errors and console errors (ignores blocked third-party requests). */
 export function trackErrors(page: Page) {
@@ -96,3 +97,10 @@ export async function openFirstProject(page: Page) {
   const scrollBefore = await page.evaluate(() => -parseInt(document.body.style.top || "0", 10));
   return { dialog, scrollBefore };
 }
+
+/** Stands in for Remanence (another site), so the tests never depend on it being online. */
+export async function stubRemanence(page: Page) {
+  await page.route(`${REMANENCE_URL}/**`, (route) => route.fulfill({ contentType: "text/html", body: "<title>Remanence</title>" }));
+}
+
+export const expectRemanence = (page: Page) => expect(page).toHaveURL(`${REMANENCE_URL}/`);
