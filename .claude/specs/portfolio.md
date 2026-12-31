@@ -30,4 +30,4 @@
   `data-no-hover` pour couper le son de survol.
 - Effets : apparition au scroll (`fx/Reveal`), halo sous la souris sur les cartes (`fx/GlowCard`, desktop),
   halo du curseur (`fx/CursorGlow`, desktop uniquement). Tout respecte `prefers-reduced-motion`.
-- Sécurité : CSP avec nonce dans `src/middleware.ts` (pas de ressources externes ; three.js/fonts locales).
+- Sécurité : CSP avec nonce dans `src/middleware.ts` (pas de ressources externes ; fonts locales).
