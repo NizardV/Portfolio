@@ -1,8 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Github, Linkedin, Mail } from "lucide-react";
+import { ChevronDown, Mail } from "lucide-react";
 import HeroCanvas from "@/components/fx/HeroCanvas";
+import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
 import AboutSection from "./AboutSection";
 import type { Lang, Dict } from "@/types";
 
@@ -52,12 +53,12 @@ export default function HeroSection({ lang, t, scrollToId }: Props) {
             </Button>
             <Button variant="outline" asChild>
               <a href="https://github.com/NizardV" target="_blank" rel="noreferrer">
-                <Github className="mr-2 h-4 w-4" /> GitHub
+                <GithubIcon className="mr-2 h-4 w-4" /> GitHub
               </a>
             </Button>
             <Button variant="outline" asChild>
               <a href="https://www.linkedin.com/in/nizard-verdenal" target="_blank" rel="noreferrer">
-                <Linkedin className="mr-2 h-4 w-4" /> LinkedIn
+                <LinkedinIcon className="mr-2 h-4 w-4" /> LinkedIn
               </a>
             </Button>
           </motion.div>
