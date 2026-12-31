@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, MotionConfig } from "framer-motion";
-import { Menu, X, Github, Linkedin, Mail, Volume2, VolumeX } from "lucide-react";
+import { Menu, X, Mail, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import LangToggle from "@/components/LangToggle";
@@ -15,6 +15,7 @@ import { projects } from "@/data/projects";
 import { REMANENCE_URL } from "@/lib/remanence";
 import { useKonami } from "@/lib/useKonami";
 import EggHint from "@/components/EggHint";
+import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
 import LegalLinks from "@/components/legal/LegalLinks";
 import CursorGlow from "@/components/fx/CursorGlow";
 import { SoundProvider, useSound } from "@/lib/sound";
@@ -227,10 +228,10 @@ function PortfolioPage() {
                 <Mail className="w-4 h-4 mr-1" /> Email
               </a>
               <a href="https://github.com/NizardV" target="_blank" rel="noopener noreferrer" className="inline-flex items-center hover:underline">
-                <Github className="w-4 h-4 mr-1" /> GitHub
+                <GithubIcon className="w-4 h-4 mr-1" /> GitHub
               </a>
               <a href="https://www.linkedin.com/in/nizard-verdenal" target="_blank" rel="noopener noreferrer" className="inline-flex items-center hover:underline">
-                <Linkedin className="w-4 h-4 mr-1" /> LinkedIn
+                <LinkedinIcon className="w-4 h-4 mr-1" /> LinkedIn
               </a>
             </nav>
           </div>
