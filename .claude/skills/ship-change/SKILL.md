@@ -7,7 +7,7 @@ description: Livrer une modification du portfolio nizard.dev de bout en bout (br
 
 1. **Partir de main** si la PR précédente de la branche est mergée :
    `git fetch origin main && git checkout -B <branche-de-session> origin/main`.
-2. **Coder** dans `portfolio/`. Contenu → skill `update-content`. Hub → skill `add-hub-door`.
+2. **Coder** dans `portfolio/`. Contenu → skill `update-content`.
 3. **Vérifier en local** (dans `portfolio/`) :
    - `pnpm exec tsc --noEmit` et `pnpm lint` (seul warning toléré : `nonce` inutilisé dans `layout.tsx`)
    - `pnpm build`

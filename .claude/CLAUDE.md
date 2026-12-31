@@ -4,7 +4,7 @@ Portfolio de Nizard Verdenal (Next.js 16 / React 19 / Tailwind 3 / Framer Motion
 Ce dossier remplace l'historique des conversations : lire ce fichier, puis le spec ou le skill concerné.
 
 - `specs/` : ce qui existe et pourquoi (portfolio, hub, design, tests)
-- `skills/` : procédures à suivre (livrer une modif, mettre à jour le contenu, ajouter une porte au hub, tests)
+- `skills/` : procédures à suivre (livrer une modif, mettre à jour le contenu, tests)
 - `decisions.md` : décisions prises et leurs raisons — ne pas les remettre en question sans demander
 
 ## L'utilisateur
@@ -40,8 +40,8 @@ Ce dossier remplace l'historique des conversations : lire ce fichier, puis le sp
 - **Audit de sécurité : fait le 2026-11-10** (PR #50 et #51). Reste 1 alerte Dependabot modérée (`minimatch` 9 via
   eslint-config-next, dev uniquement, corrigée seulement en 11) et 2 modérées à `pnpm audit` (+ `glob` via tailwind).
   Suivi continu par Vigil (salon Discord #sécurité-alertes).
-- **Hub** (2026-12-30) : remplacé par Remanence, un site et un repo à part (`NizardV/remanence`). `/hub` y redirige. Reste à
-  supprimer l'ancien code (`components/hub/`, `app/hub/`, dépendances three.js). Vigil est en prod (repo `NizardV/vigil-app`).
+- **Hub** (2026-12-30) : remplacé par Remanence, un site et un repo à part (`NizardV/remanence`). `/hub` y redirige.
+  L'ancien code a été retiré (2026-12-31) ; il reste dans l'historique et sur les branches `claude/hub-*`. Vigil est en prod (repo `NizardV/vigil-app`).
 
 ## Liens
 - Prod : https://nizard.dev — Secret : https://remanence.nizard.dev

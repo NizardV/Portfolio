@@ -6,4 +6,3 @@
 - Titres de section : `fx/SectionTitle` numéroté (`01 / Projets`) + filet dégradé.
 - Badges technos : `SkillBadge` (icônes react-icons/si). Ajouter une techno : `data/tech.ts` + alias d'icône dans `SkillBadge.tsx` si besoin.
 - Mobile first : base = mobile, `sm:`/`md:`/`lg:` pour élargir. Zones tactiles ≥ 36 px. Rien ne déborde à droite.
-- Hub : jaune `#c8b65a`, moquette `#8a7a3e`, brouillard `#3b3317`, néons `#fff6d0`.

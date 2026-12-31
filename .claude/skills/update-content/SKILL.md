@@ -20,7 +20,7 @@ description: Mettre à jour le contenu du portfolio (statut, expériences, forma
 - Toujours écrire **FR et EN**.
 - Référencer les technos via `tech.xxx` (jamais d'objet `{ label, icon }` recopié : SonarCloud bloque la duplication).
 - Pas de section Compétences : les technos vont sur les expériences et les projets.
-- Projets d'école dans « Projets », projets perso dans « Projets personnels » ; le hub ne montre que du perso.
+- Projets d'école dans « Projets », projets perso dans « Projets personnels ».
 - Ne rien inventer : si une mission, une date ou un lien manque, **demander**.
 - Mettre à jour `.claude/specs/portfolio.md` (section « Personne ») quand la situation change.
 - LinkedIn : pas d'accès ; proposer le texte à coller (titre + « À propos »).
