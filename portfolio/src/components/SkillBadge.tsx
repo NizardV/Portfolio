@@ -57,7 +57,7 @@ import {
   SiDjango,
   SiDiscord,
   SiGooglegemini,
-  SiHtml5,
+  SiSvelte,
   SiJavascript,
   SiRust,
   SiThreedotjs,
@@ -122,7 +122,7 @@ const iconMap = {
   django: SiDjango,
   discord: SiDiscord,
   googlegemini: SiGooglegemini,
-  html5: SiHtml5,
+  svelte: SiSvelte,
   javascript: SiJavascript,
 } as const;
 
