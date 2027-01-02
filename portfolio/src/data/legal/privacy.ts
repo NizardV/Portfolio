@@ -31,9 +31,9 @@ Base légale : l'intérêt légitime à disposer d'un site rapide et sûr.
 
 ## Stockage dans votre navigateur
 
-Le site ne dépose pas de cookie. Il enregistre seulement vos réglages (son, options des pages interactives) et votre progression dans ces pages (lieux déjà visités) dans le stockage local de votre navigateur. Rien de tout cela n'est envoyé au serveur.
+Le site ne dépose pas de cookie. Il enregistre seulement votre choix d'activer ou non les sons, dans le stockage local de votre navigateur. Ce réglage n'est pas envoyé au serveur.
 
-Ce stockage sert uniquement à faire fonctionner les pages que vous ouvrez : il ne nécessite pas de consentement, d'où l'absence de bandeau. Vous pouvez l'effacer depuis les réglages de votre navigateur.
+Ce stockage sert uniquement à retenir un réglage que vous avez choisi : il ne nécessite pas de consentement, d'où l'absence de bandeau. Vous pouvez l'effacer depuis les réglages de votre navigateur.
 
 ## Destinataires et transferts hors de l'Union européenne
 
@@ -82,9 +82,9 @@ Legal basis: the legitimate interest in running a fast and secure site.
 
 ## Storage in your browser
 
-The site sets no cookies. It only saves your settings (sound, options of the interactive pages) and your progress in those pages (places already visited) in your browser's local storage. None of it is sent to the server.
+The site sets no cookies. It only saves whether you turned sounds on or off, in your browser's local storage. This setting is not sent to the server.
 
-This storage only makes the pages you open work, so it needs no consent, which is why there is no banner. You can clear it from your browser settings.
+This storage only remembers a setting you chose, so it needs no consent, which is why there is no banner. You can clear it from your browser settings.
 
 ## Recipients and transfers outside the European Union
 

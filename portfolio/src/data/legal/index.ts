@@ -15,6 +15,6 @@ export type LegalSlug = keyof typeof LEGAL_DOCS;
 export const LEGAL_SLUGS = Object.keys(LEGAL_DOCS) as LegalSlug[];
 
 /** To change whenever the content of a legal page changes. */
-export const LEGAL_UPDATED = "2026-12-29";
+export const LEGAL_UPDATED = "2027-01-02";
 
 export const isLegalSlug = (slug: string): slug is LegalSlug => Object.hasOwn(LEGAL_DOCS, slug);
