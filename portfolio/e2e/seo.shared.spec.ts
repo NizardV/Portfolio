@@ -53,4 +53,17 @@ test.describe("language in the address, sitemap and robots", () => {
     expect(urls).toContain("https://nizard.dev/en");
     for (const url of urls) expect((await request.get(url.replace("https://nizard.dev", ""))).status(), url).toBe(200);
   });
+
+  for (const { path, locale } of [{ path: "/", locale: "fr_FR" }, { path: "/en", locale: "en_US" }]) {
+    test(`${path} has a share preview`, async ({ page, request }) => {
+      await page.goto(path);
+      const meta = (name: string) => page.locator(`meta[property="og:${name}"]`).getAttribute("content");
+      expect(await meta("title")).toContain("Nizard Verdenal");
+      expect(await meta("locale")).toBe(locale);
+      const image = new URL((await meta("image"))!);
+      const response = await request.get(image.pathname + image.search);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe("image/png");
+    });
+  }
 });

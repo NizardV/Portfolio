@@ -11,4 +11,14 @@ const DESCRIPTIONS: Record<Lang, string> = {
 export const homeMetadata = (lang: Lang): Metadata => ({
   description: DESCRIPTIONS[lang],
   alternates: { canonical: HOME_PATHS[lang], languages: { ...HOME_PATHS, "x-default": HOME_PATHS.fr } },
+  // Share preview; the image comes from the opengraph-image.tsx next to each page.
+  openGraph: {
+    type: "website",
+    siteName: "nizard.dev",
+    title: "Nizard Verdenal - Portfolio",
+    description: DESCRIPTIONS[lang],
+    url: HOME_PATHS[lang],
+    locale: lang === "fr" ? "fr_FR" : "en_US",
+  },
+  twitter: { card: "summary_large_image" },
 });
