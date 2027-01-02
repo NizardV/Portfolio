@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { langFromPath } from "@/lib/lang";
 
 export function middleware(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
@@ -19,6 +20,7 @@ export function middleware(request: NextRequest) {
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("x-lang", langFromPath(request.nextUrl.pathname));
   requestHeaders.set("Content-Security-Policy", cspHeader);
 
   const response = NextResponse.next({

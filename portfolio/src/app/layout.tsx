@@ -1,9 +1,11 @@
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ToastProvider } from "@/components/ui/toast-context";
 import { headers } from "next/headers";
+import { SITE_URL } from "@/lib/lang";
 import "./globals.css";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Nizard Verdenal - Portfolio",
   description: "Nizard Verdenal, Concepteur Développeur en alternance à la CPAM de Côte-d'Or et étudiant en Mastère EADL au DIIAGE (Dijon).",
   icons: {
@@ -36,10 +38,11 @@ export const metadata = {
 export const viewport = { themeColor: "#0b1020" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
 
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang={requestHeaders.get("x-lang") ?? "fr"} suppressHydrationWarning>
       <body>
         <ToastProvider>
           {children}
