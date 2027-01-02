@@ -24,7 +24,6 @@ export const DICT: AllDict = {
     contactBlurb:
       "Un projet, une question ou simplement envie d'échanger ? Écrivez-moi.",
     form: { name: "Nom", email: "Email", message: "Message", send: "Envoyer" },
-    footer: "© 2026 - Nizard Verdenal.",
   },
   en: {
     nav: {
@@ -48,6 +47,5 @@ export const DICT: AllDict = {
     contactBlurb:
       "Got a project, a question, or just want to chat? Drop a line.",
     form: { name: "Name", email: "Email", message: "Message", send: "Send" },
-    footer: "© 2026 - Nizard Verdenal.",
   },
 } as const;

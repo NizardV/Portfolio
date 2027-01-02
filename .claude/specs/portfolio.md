@@ -22,7 +22,9 @@
 5. **Contact** (`#contact`) — formulaire → `/api/contact` (Resend ; env `RESEND_API_KEY`, `MAIL_TO`, `MAIL_FROM`).
 
 ## Comportements
-- Bilingue FR/EN (`LangToggle`), FR par défaut.
+- Bilingue FR/EN : l'adresse porte la langue (`/` en français, `/en` en anglais, partageables). `LangToggle` change
+  l'adresse sans recharger la page (`lib/lang.ts`).
+- SEO : `app/sitemap.ts` et `app/robots.ts` ; nouvelle page publique → l'ajouter au sitemap.
 - Header : visible, se replie après 30 s d'inactivité (`useIdleHeader`), reste affiché si survolé ou si le menu mobile est ouvert.
 - Menu mobile : toujours monté (CSS), fond assombri, se ferme au tap extérieur, au scroll, à Échap, après un lien.
 - Sons (`lib/sound.tsx`) : WebAudio, coupés par défaut, mémorisés. Branchés globalement sur liens/boutons/onglets/champs.

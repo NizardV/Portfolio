@@ -19,7 +19,6 @@ export type Dict = {
   contactTitle: string;
   contactBlurb: string;
   form: { name: string; email: string; message: string; send: string };
-  footer: string;
 };
 
 export type AllDict = Readonly<Record<Lang, Dict>>;

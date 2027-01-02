@@ -4,6 +4,7 @@ import { motion, MotionConfig } from "framer-motion";
 import { Menu, X, Mail, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import LangToggle from "@/components/LangToggle";
 import HeroSection from "@/components/sections/HeroSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
@@ -11,6 +12,7 @@ import ExperienceSection from "@/components/sections/ExperienceSection";
 import EducationSection from "@/components/sections/EducationSection";
 import ContactSection from "@/components/sections/ContactSection";
 import { DICT } from "@/lib/dict";
+import { HOME_PATHS, langFromPath } from "@/lib/lang";
 import { projects } from "@/data/projects";
 import { REMANENCE_URL } from "@/lib/remanence";
 import { useKonami } from "@/lib/useKonami";
@@ -47,7 +49,10 @@ export default function Portfolio() {
 }
 
 function PortfolioPage() {
-  const [lang, setLang] = useState<Lang>("fr");
+  // The address holds the language ("/" or "/en"), so the page can be shared in either one.
+  const lang = langFromPath(usePathname());
+  // replaceState: switches without reloading or scrolling (Next keeps usePathname in sync).
+  const setLang = (next: Lang) => window.history.replaceState(null, "", HOME_PATHS[next] + window.location.hash);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<SectionId>("about");
   const { visible: showHeader, show: showHeaderNow, headerProps } = useIdleHeader(30_000, isMenuOpen);
@@ -73,6 +78,8 @@ function PortfolioPage() {
     // the click that follows the 5th tap must not send the logo's own link to "/"
     if (Date.now() - eggOpenedAt.current < 1000) e.preventDefault();
   };
+
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   // Lets end-to-end tests know when the page is interactive.
   useEffect(() => { document.documentElement.dataset.hydrated = "true"; }, []);
@@ -142,7 +149,7 @@ function PortfolioPage() {
         {/* The header box itself lets taps through; only the bar and the open menu catch them. */}
         <div className="pointer-events-auto mx-auto max-w-6xl px-6">
           <div className="h-14 mt-2 mb-2 rounded-2xl border border-white/10 bg-[#0a1020] md:bg-[linear-gradient(180deg,rgba(10,16,32,0.85),rgba(10,16,32,0.65))] md:backdrop-blur-xl shadow-[0_6px_20px_rgba(0,0,0,0.35)] flex items-center justify-between px-4">
-            <Link href="/" onPointerDown={onLogoPointerDown} onClick={onLogoClick} className="group flex items-center gap-3 shrink-0" aria-label="Accueil">
+            <Link href={HOME_PATHS[lang]} onPointerDown={onLogoPointerDown} onClick={onLogoClick} className="group flex items-center gap-3 shrink-0" aria-label="Accueil">
               <div className="relative h-8 w-8 md:h-9 md:w-9">
                 <Image src="/brand/nv-icon.png" alt="NV" fill priority sizes="(min-width: 768px) 36px, 32px" className="egg-logo object-contain transition-transform group-hover:scale-110" />
               </div>
@@ -220,7 +227,7 @@ function PortfolioPage() {
           <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <Image src="/brand/nv-logo-footer.png" alt="nizard.dev" width={300} height={90} sizes="(max-width: 640px) 180px, 240px" className="object-contain h-6 sm:h-7 md:h-8 w-auto shrink-0" priority />
-              <p className="text-white/70 text-sm hidden sm:block">{t.footer}</p>
+              <p className="text-white/70 text-sm hidden sm:block" suppressHydrationWarning>© {new Date().getFullYear()} - Nizard Verdenal.</p>
               <EggHint />
             </div>
             <nav className="flex flex-wrap items-center justify-center sm:justify-end gap-4 text-sm">

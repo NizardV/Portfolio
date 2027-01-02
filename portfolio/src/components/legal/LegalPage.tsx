@@ -3,6 +3,7 @@ import Link from "next/link";
 import LegalLinks, { legalHref } from "@/components/legal/LegalLinks";
 import RichText from "@/components/legal/RichText";
 import { LEGAL_DOCS, LEGAL_UPDATED, type LegalSlug } from "@/data/legal";
+import { HOME_PATHS } from "@/lib/lang";
 import { parseLegal } from "@/lib/legal";
 import type { Lang } from "@/types";
 import type { LegalBlock } from "@/types/legal";
@@ -26,7 +27,7 @@ export default function LegalPage({ slug, lang }: { slug: LegalSlug; lang: Lang 
   return (
     <div lang={lang} className="min-h-screen bg-[#0b1020] text-white">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-6">
-        <Link href="/" className="inline-flex items-center gap-3 py-1 text-sm text-white/80 hover:text-white">
+        <Link href={HOME_PATHS[lang]} className="inline-flex items-center gap-3 py-1 text-sm text-white/80 hover:text-white">
           <Image src="/brand/nv-icon.png" alt="" width={32} height={32} />
           {fr ? "← Retour au portfolio" : "← Back to the portfolio"}
         </Link>
